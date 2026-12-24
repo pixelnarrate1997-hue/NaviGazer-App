@@ -1,6 +1,6 @@
 // NaviGazer offline service worker. Bump VERSION with every release so phones pick up the new app.
 // The folder name is part of the cache name: two copies at the same address never delete each other's files.
-const VERSION='navigazer-5.6',HOME=new URL('./',self.location).pathname,CACHE=VERSION+'@'+HOME,MINE=k=>k.endsWith('@'+HOME)||(/^navigazer-\d/.test(k)&&!k.includes('@')&&HOME==='/NaviGazer/');
+const VERSION='navigazer-5.7',HOME=new URL('./',self.location).pathname,CACHE=VERSION+'@'+HOME,MINE=k=>k.endsWith('@'+HOME)||(/^navigazer-\d/.test(k)&&!k.includes('@')&&HOME==='/NaviGazer/');
 const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./maskable-512.png','./apple-touch-icon.png','./favicon-32.png','./flags.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&MINE(k)).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
